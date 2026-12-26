@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hollow SMP</title>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0c0e;--panel:#19191d;--line:#2e2e35;--text:#e8e8ea;--mute:#9a9aa3;--red:#e0242f}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.55 Rubik,sans-serif}
+h1,h2,h3,.logo{font-family:'Russo One',sans-serif;font-weight:400}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 22px;padding:14px 5%;align-items:center}
+.logo{font-size:22px;margin-right:auto}.logo b{color:var(--red);font-weight:400}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a:hover{color:var(--red)}
+.btn{background:var(--red);color:#fff;border:0;border-radius:6px;padding:12px 20px;font:600 15px Rubik,sans-serif;cursor:pointer;display:inline-block}
+section{max-width:980px;margin:auto;padding:52px 5%}
+h1{font-size:clamp(40px,10vw,84px);line-height:1}
+h2{font-size:28px;margin-bottom:14px}
+p{color:var(--mute)}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:3px;margin-top:30px}
+.pick button{min-height:190px;background:var(--panel);border:1px solid var(--line);border-bottom:5px solid var(--red);color:var(--text);text-align:left;padding:22px;cursor:pointer;font:15px Rubik,sans-serif;display:flex;flex-direction:column;justify-content:flex-end}
+.pick button:hover,.pick button.on{background:var(--red)}
+.pick strong{font:24px 'Russo One',sans-serif}
+form{display:none;background:var(--panel);border:1px solid var(--line);padding:22px;margin-top:16px}
+form.show{display:block}
+label{display:block;margin-bottom:12px}
+input,textarea{width:100%;margin-top:4px;padding:11px;background:var(--bg);border:1px solid var(--line);border-radius:6px;color:var(--text);font:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.status{margin-top:10px;color:var(--text)}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:14px 0}
+.row b{font-weight:600}.row:nth-of-type(-n+2) b{color:var(--red)}
+.row span{color:var(--mute);text-align:right}
+li{margin:0 0 8px 20px}
+footer{border-top:1px solid var(--line);padding:24px 5%;text-align:center;color:var(--mute)}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#top">HOLLOW <b>SMP</b></a>
+  <nav><a href="#reports">Репорты</a><a href="#rules">Правила</a><a href="#team">Команда</a><a href="#join">Заявка</a></nav>
+  <a class="btn" href="https://discord.gg/396YS3dy4" target="_blank" rel="noopener">Discord</a>
+</header>
+
+<section id="top">
+  <h1>HOLLOW SMP</h1>
+  <p>Приватный мир выживания. Играй, строй и не ломай чужое.</p>
+  <div id="reports" class="pick">
+    <button data-f="player"><strong>Репорт на игрока</strong>Гриф, читы, воровство, оскорбления</button>
+    <button data-f="staff"><strong>Репорт на админа</strong>Злоупотребление правами. Видят владелец и со-владелец</button>
+  </div>
+
+  <form id="player" data-title="Репорт на игрока">
+    <label>Твой ник<input name="Ник отправителя" required maxlength="32"></label>
+    <label>Ник нарушителя<input name="Нарушитель" required maxlength="32"></label>
+    <label>Что случилось<textarea name="Описание" rows="4" required maxlength="1000"></textarea></label>
+    <label>Ссылка на доказательства (скрин или видео)<input name="Доказательства" type="url" required maxlength="500"></label>
+    <button class="btn">Отправить репорт</button><p class="status" role="status"></p>
+  </form>
+
+  <form id="staff" data-title="Репорт на админа">
+    <label>Твой ник<input name="Ник отправителя" required maxlength="32"></label>
+    <label>Ник админа или модератора<input name="На кого" required maxlength="32"></label>
+    <label>Что случилось<textarea name="Описание" rows="4" required maxlength="1000"></textarea></label>
+    <label>Ссылка на доказательства<input name="Доказательства" type="url" required maxlength="500"></label>
+    <button class="btn">Отправить репорт</button><p class="status" role="status"></p>
+  </form>
+</section>
+
+<section id="rules">
+  <h2>Как проверяются репорты</h2>
+  <ul>
+    <li>Каждую жалобу обязательно проверяют перед наказанием.</li>
+    <li>Нужны доказательства: скриншот или видео.</li>
+    <li>Выслушивают обе стороны.</li>
+    <li>Админ не разбирает жалобу на самого себя.</li>
+    <li>За ложный репорт можно получить наказание.</li>
+  </ul>
+</section>
+
+<section id="team">
+  <h2>Команда и привилегии</h2>
+  <div class="row"><b>Владелец</b><span>Всё управление, принимает заявки</span></div>
+  <div class="row"><b>Со-владелец</b><span>Принимает заявки, разбирает жалобы на админов</span></div>
+  <div class="row"><b>Администратор</b><span>Баны и репорты на игроков</span></div>
+  <div class="row"><b>Модератор</b><span>Муты, чат, проверка репортов</span></div>
+  <div class="row"><b>Хелпер</b><span>Помощь новичкам</span></div>
+</section>
+
+<section id="join">
+  <h2>Заявка на модератора или админа</h2>
+  <p>Заявки принимают только владелец и со-владелец. Ответ придёт в Discord.</p>
+  <form id="apply" class="show" data-title="Заявка в команду">
+    <label>Ник в Minecraft<input name="Ник" required maxlength="32"></label>
+    <label>Discord<input name="Discord" required maxlength="40"></label>
+    <label>Кем хочешь стать<input name="Должность" required placeholder="Модератор или админ" maxlength="30"></label>
+    <label>Возраст<input name="Возраст" type="number" min="10" max="99" required></label>
+    <label>Опыт и почему именно ты<textarea name="О себе" rows="4" required maxlength="1000"></textarea></label>
+    <button class="btn">Отправить заявку</button><p class="status" role="status"></p>
+  </form>
+</section>
+
+<footer>© 2026 Hollow SMP · <a href="https://discord.gg/396YS3dy4">Discord</a></footer>
+
+<script>
+// ВСТАВЬ СЮДА ССЫЛКИ ВЕБХУКОВ ИЗ DISCORD (между кавычками)
+const HOOKS = {
+  player: "", // канал для модеров, админов и владельцев
+  staff:  "", // канал только для владельца и со-владельца
+  apply:  ""  // канал заявок: только владелец и со-владелец
+};
+
+document.querySelectorAll('.pick button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.pick button').forEach(x => x.classList.toggle('on', x === b));
+  ['player','staff'].forEach(id => document.getElementById(id).classList.toggle('show', id === b.dataset.f));
+});
+
+document.querySelectorAll('form').forEach(f => f.onsubmit = async e => {
+  e.preventDefault();
+  const out = f.querySelector('.status'), btn = f.querySelector('.btn');
+  if (!HOOKS[f.id]) { out.textContent = 'Отправка ещё не настроена. Напиши в Discord.'; return; }
+  btn.disabled = true; out.textContent = 'Отправляем…';
+  const fields = [...new FormData(f)].map(([name, value]) => ({name, value}));
+  try {
+    const r = await fetch(HOOKS[f.id], {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({allowed_mentions:{parse:[]}, embeds:[{title:f.dataset.title, color:14689327, fields}]})});
+    if (!r.ok) throw 0;
+    f.reset(); out.textContent = 'Отправлено. Команда проверит.';
+  } catch { out.textContent = 'Не отправилось. Попробуй ещё раз или напиши в Discord.'; }
+  btn.disabled = false;
+});
+</script>
+</body>
+</html>
